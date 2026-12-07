@@ -128,7 +128,7 @@
   - 新建零依赖生成器 `scripts/generate-activity-graph.mjs`，抓取公开贡献数据后输出浅色/深色两张 SVG，配色沿用原 URL 参数。
   - 修改 `.github/workflows/snake.yml`：加入 checkout、setup-node 与生成步骤，活动图与贡献蛇共用同一个 `dist/` 并由同一次 Pages 发布推送，避免两条工作流互相清空 `output` 分支。
   - 更新 `README.md` 活动图区块，改为引用 `output` 分支的 `activity-graph.svg` / `activity-graph-dark.svg` raw URL。
-  - 调整 `.gitignore`：移除 `/AGENTS.md`、`/CLAUDE.md` 排除，补显式 `.brv/` 条目，并写明变更原因。
+  - 调整 `.gitignore`：移除 `/AGENTS.md`、`/CLAUDE.md` 排除，并写明变更原因。
   - 同步更新 `AGENTS.md` 与 `CLAUDE.md`：修正仓库定位、内容归属表、自动化行为、编辑约定、验证命令与忽略规则，两份保持逐字节一致。
   - 执行完整验证：diff 卫生、YAML、全部受控 SVG 的 XML、两份 Agent Markdown 一致性、忽略行为、生成器复跑与产物 XML 校验，全部通过。
   - 提交 `6e17d16f`（修复）与 `ff7a0e43`（PWF 进度）；push 前发现远端有 45 个 bot 卡片提交，因改动文件无交集，rebase 干净完成后再推送。
@@ -162,7 +162,7 @@
 | 自托管数据源 | GitHub 公开 contributions 页面 | 无需 PAT 即可取逐日数据 | 368 天，含精确次数 tooltip | 通过 |
 | 生成器本地运行 | `node scripts/generate-activity-graph.mjs kevinlasnh /tmp/actout` | 输出两张有效 SVG | 2/2 生成成功，`xmllint` 通过 | 通过 |
 | 活动图视觉核验 | 浅色/深色 SVG 在对应背景渲染 | 两版均清晰可读 | 无破图、无低对比度，月份与刻度完整 | 通过 |
-| 忽略口径调整 | `AGENTS.md`、`CLAUDE.md`、`.brv/` | Agent 文档纳入跟踪，`.brv/` 仍忽略 | check-ignore：文档 rc=1（未忽略），`.brv/` rc=0（忽略） | 通过 |
+| 忽略口径调整 | `AGENTS.md`、`CLAUDE.md`、（已清理） | Agent 文档纳入跟踪，（已清理）仍忽略 | check-ignore：文档 rc=1（未忽略），（已清理）rc=0（忽略） | 通过 |
 | 阶段 8 最终回归 | diff、YAML、受控 SVG、Agent MD 一致性、生成器 | 全部检查通过 | 全部通过 | 通过 |
 | 推送前远端整合 | `origin/main` 的 45 个 bot 提交 | 无冲突完成 rebase | 改动文件无交集，rebase 干净 | 通过 |
 | Actions 发布 | 补推 `a09497bd` 触发的两条工作流 | 均成功并更新 `output` | 2/2 `success` | 通过 |

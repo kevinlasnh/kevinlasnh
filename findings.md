@@ -51,7 +51,7 @@
 - `origin/output` 是由 Pages action 维护的单提交发布分支，当前只含两张 52,407 字节、880×192 的有效 SVG：浅色与深色贡献蛇；动画周期约 31.5 秒，颜色与 `snake.yml` 参数一致。
 - output 分支两张蛇图已通过 Chrome 临时渲染帧视觉确认：均为贡献方格上的蓝色蛇，浅色版使用浅蓝方格，深色版使用深蓝方格；临时文件已清理。
 - 新 `AGENTS.md` / `CLAUDE.md` 各 59 行，SHA-256 完全相同，H1 均为 `# Repository Agent Markdown`，编码为 UTF-8。
-- `.gitignore` 已验证：两份 Agent Markdown 和 `.brv/` 被忽略；PWF 三件套与 `.github/workflows/` 不被忽略；现有两份 workflow 继续处于 Git 追踪中。
+- `.gitignore` 已验证：两份 Agent Markdown 被忽略；PWF 三件套与 `.github/workflows/` 不被忽略；现有两份 workflow 继续处于 Git 追踪中。
 - 最终回归验证通过：工作区/索引 diff 无空白错误、两份 YAML 可解析、330/330 个 main 分支 SVG XML 有效、新增维护文件无行尾空白。
 - 发布前必须重新 fetch：该仓库每天由 `profile-summary-cards[bot]` 更新，先前同步状态可能已经过时。
 - 2026-07-31 发布前 fetch 发现 `origin/main` 比本地前进 1 个提交：`91db9539`（`profile-summary-cards[bot]`，`Generate profile summary cards`）；`origin/output` 也被 Action 强制刷新到 `21090aba`。提交前需要先确认远端 main 变更仅为预期生成产物，再安全整合。
@@ -111,7 +111,7 @@
 | 活动图与贡献蛇合并到同一个 `snake.yml` 与同一个 `dist/` 发布 | 两条工作流都写同一个 `output` 分支，各自推送会清掉对方目录中的文件，必须共用一次 Pages 发布 |
 | 生成器保持零依赖、零凭据 | 只用 Node 内置 `fetch`，数据取自 GitHub 公开 contributions 页面；CI 不装 npm 包，也不需要 PAT/Secret |
 | 根 `AGENTS.md` / `CLAUDE.md` 改为纳入 Git 跟踪 | 与全局 AGENTS.md「仓库根 agent markdown 默认纳入跟踪」一致；原 `/AGENTS.md`、`/CLAUDE.md` 忽略规则已移除 |
-| `.brv/` 写成显式忽略条目 | 虽已被 `.*/` 覆盖，但显式记录可审计，并防止将来收窄隐藏目录规则后误跟踪本地记忆树 |
+| （已清理）写成显式忽略条目 | 虽已被 `.*/` 覆盖，但显式记录可审计，并防止将来收窄隐藏目录规则后误跟踪本地记忆树 |
 | Profile Views 改用 `hits.sh` | komarev 已被 GitHub Camo 拒绝代理且上游未修复；hits.sh 参数与视觉风格一致，并同时通过 Camo 与直连验证 |
 
 ## 遇到的问题
