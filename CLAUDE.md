@@ -65,5 +65,5 @@ xmllint --noout /tmp/activity-graph-check/*.svg
   - 二者**纳入 Git 跟踪、提交与 push**（与全局 AGENTS.md 的「仓库根 agent markdown 默认纳入跟踪」一致）。此前的 `/AGENTS.md`、`/CLAUDE.md` 忽略规则已从 `.gitignore` 移除，不要重新加回。
   - 修改其中任一份时必须同步另一份，保持逐字节一致。
 - 仓库内隐藏目录默认忽略；`.github/` 是唯一当前明确需要 Git 跟踪的隐藏目录例外。新增其他隐藏目录追踪例外前，先更新本文件并说明原因。
-- `.brv` 含本地 worktree 指针，必须保持忽略。PWF 三件套位于根目录且必须跟踪。
+- PWF 三件套位于根目录且必须跟踪。
 - 提交前查看 `git status`，避免把 bot 生成的大批卡片变化与人工主页改动混在同一提交中。
